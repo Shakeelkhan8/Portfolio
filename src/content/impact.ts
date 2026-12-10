@@ -22,17 +22,17 @@ export const impact: ImpactItem[] = [
     projectSlug: "enterprise-reporting-automation",
   },
   {
-    value: "~63%",
-    label: "of a live financial engine's code",
+    value: "10+",
+    label: "companies running their deliveries on one platform",
     explanation:
-      "On the dispatch SaaS at Elityx, about 63% of the financial engine's code is mine: company billing, inter-company settlements and captain payouts on a double-entry ledger that handles real money.",
+      "The dispatch SaaS I work on at Elityx runs deliveries for 10+ companies in Saudi Arabia on one shared application, with each company's data kept separate by the tenant-isolation layer I designed.",
     projectSlug: "dispatch-management-saas",
   },
   {
-    value: "58%",
-    label: "of the platform's commits in its first seven months",
+    value: "Under 1 hour",
+    label: "per COD reconciliation cycle, down from hours",
     explanation:
-      "I was the same platform's primary engineer for its first seven months, and designed its tenant isolation and inbound integration framework as well as the financial engine.",
+      "I designed the platform's financial core: a double-entry ledger, invoicing and idempotent postings. Reconciling cash-on-delivery collections used to take hours of partly manual work; each cycle now finishes in under an hour.",
     projectSlug: "dispatch-management-saas",
   },
 ];

@@ -31,7 +31,8 @@ export function ResumeView({
         </Heading>
         <Text className="font-medium">{site.title}</Text>
         <Text size="sm" muted>
-          {site.email} · {site.phone} · {site.location}
+          {/* The phone stays private on the site (WhatsApp link only); the PDF carries it. */}
+          {site.email} · {site.location}
         </Text>
       </header>
 

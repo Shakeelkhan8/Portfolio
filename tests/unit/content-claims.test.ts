@@ -30,6 +30,12 @@ const unsupportedClaims: Array<[string, RegExp]> = [
     /\d+\+? (shipments|captains)|\b5 companies\b/i,
   ],
   ["API response times (never measured)", /sub-second|under a second/i],
+  // Internal Elityx git metrics about a current employer: banned in the brand
+  // guide since 2026-11-03 and removed in the 2026-12-09 audit.
+  [
+    "commit or code shares at Elityx",
+    /platform's commits|financial engine's code|share of (the )?commits/i,
+  ],
   // The CV (2026-11-05) publishes no ISP count; the user confirmed none.
   [
     "a count of ISPs on the ISP system",
