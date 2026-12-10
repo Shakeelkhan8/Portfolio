@@ -116,8 +116,8 @@ describe("content sync", () => {
       (row) => row.project_id === "project-dispatch",
     );
     expect(metrics.map((row) => row.value)).toEqual([
-      "~63%",
-      "58%",
+      "10+",
+      "Under 1 hour",
       "Every deploy",
     ]);
   });
