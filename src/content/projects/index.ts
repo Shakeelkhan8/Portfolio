@@ -23,10 +23,10 @@ export const projects: Project[] = [
     featured: true,
     links: [],
     metrics: [
-      { label: "of the financial engine's code", value: "~63%" },
+      { label: "companies on the platform", value: "10+" },
       {
-        label: "of the platform's commits in its first seven months",
-        value: "58%",
+        label: "per COD reconciliation cycle, down from hours",
+        value: "Under 1 hour",
       },
       { label: "Payments test gate", value: "Every deploy" },
     ],
@@ -66,6 +66,8 @@ export const projects: Project[] = [
     ],
     results: [
       "The ledger, invoicing, reconciliation and card payments run on real transactions.",
+      "10+ companies in Saudi Arabia run their deliveries on the platform.",
+      "Each COD reconciliation cycle now takes under an hour, down from hours.",
       "Tenant isolation is enforced in the query layer for every company on the platform.",
       "Payment tests gate every production deploy.",
     ],
