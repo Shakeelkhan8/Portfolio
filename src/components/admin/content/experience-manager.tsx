@@ -58,7 +58,13 @@ export function ExperienceManager({ entries }: ExperienceManagerProps) {
             <Label htmlFor="featured">Featured role</Label>
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="highlights">Highlights (one per line)</Label>
+            <Label htmlFor="description">Summary (the product and your scope, shown above the highlights)</Label>
+            <Textarea id="description" name="description" rows={3} />
+          </div>
+          <div className="space-y-2 md:col-span-2">
+            <Label htmlFor="highlights">
+              Highlights (one per line; start with **Label.** to show a bold label)
+            </Label>
             <Textarea id="highlights" name="highlights" rows={5} />
           </div>
           <div className="space-y-2 md:col-span-2">

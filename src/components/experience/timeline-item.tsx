@@ -1,9 +1,13 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { formatDateRange } from "@/lib/formatters";
+import { routes } from "@/config/navigation";
 import type { ExperienceEntry } from "@/types";
 import { cn } from "@/lib/utils";
 import { Heading } from "@/components/typography/heading";
 import { Text } from "@/components/typography/text";
 import { Reveal } from "@/components/motion/reveal";
+import { HighlightText } from "@/components/experience/highlight-text";
 
 type TimelineItemProps = {
   entry: ExperienceEntry;
@@ -48,6 +52,12 @@ export function TimelineItem({
           </Text>
         </div>
 
+        {entry.summary ? (
+          <Text size="sm" leading="relaxed" className="max-w-3xl text-foreground/85">
+            {entry.summary}
+          </Text>
+        ) : null}
+
         <ul className="space-y-2">
           {entry.highlights
             .slice(0, defaultOpen ? entry.highlights.length : 3)
@@ -56,7 +66,7 @@ export function TimelineItem({
                 key={highlight.slice(0, 40)}
                 className="relative pl-5 text-sm leading-relaxed text-muted-foreground before:absolute before:top-2.5 before:left-0 before:size-1.5 before:rounded-full before:bg-muted-foreground/50 before:content-['']"
               >
-                {highlight}
+                <HighlightText text={highlight} />
               </li>
             ))}
         </ul>
@@ -72,11 +82,24 @@ export function TimelineItem({
                   key={highlight.slice(0, 40)}
                   className="relative pl-5 text-sm leading-relaxed text-muted-foreground before:absolute before:top-2.5 before:left-0 before:size-1.5 before:rounded-full before:bg-muted-foreground/40 before:content-['']"
                 >
-                  {highlight}
+                  <HighlightText text={highlight} />
                 </li>
               ))}
             </ul>
           </details>
+        ) : null}
+
+        {entry.caseStudySlug ? (
+          <Link
+            href={`${routes.projects}/${entry.caseStudySlug}`}
+            className="group/cs inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            Read the case study
+            <ArrowRight
+              className="size-3.5 transition-transform duration-300 group-hover/cs:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         ) : null}
       </div>
     </Reveal>

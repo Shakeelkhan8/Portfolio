@@ -12,7 +12,7 @@ export const DEFAULT_SEO_TITLE = `${siteConfig.name} | Full Stack Developer & So
 
 /** Under 160 characters so search results show it whole. */
 export const DEFAULT_SEO_DESCRIPTION =
-  "Full stack developer and software engineer: payments, integrations, multi-tenant SaaS and AI features with TypeScript, Node.js, React, PHP and Laravel.";
+  "Full stack developer and software engineer building SaaS platforms, web applications, APIs and integrations, and the AI features inside them, with PHP, Laravel, TypeScript, Node.js and React.";
 
 export function getFallbackSeoDefaults(): SeoDefaultsRecord {
   return {

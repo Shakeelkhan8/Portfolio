@@ -29,7 +29,8 @@ export const homeAbout = {
   headline: ["Careful systems.", "Dependable delivery."],
   paragraphs: [
     "I build and run digital products across full stack web development, SaaS platforms, APIs and integrations, AI features, mobile apps, DevOps and live broadcast systems.",
-    "Since 2021 my work has grown from hands-on development into owning core systems end to end: the financial engine of a multi-company logistics SaaS, its tenant isolation and integrations, and real-time data pipelines and newsroom tools for live TV. I've also run security audits and mentored the developers who build on my code.",
+    // ChatGPT's research-backed pick, chosen by the user (2026-12-13): natural, broad, no company names.
+    "I've spent 5+ years building software for real-world use, from live broadcast systems and newsroom tools to SaaS products used by businesses every day. More recently, I helped shape a logistics platform now used by 10+ delivery companies, taking ownership of core backend systems and helping other developers find their footing. I enjoy working across the product, understanding the problems behind the requirements, and building software that makes complicated processes easier to manage.",
     "I stay involved from planning and architecture through deployment, monitoring and steady improvement, and I write decisions down so the next engineer can carry on.",
   ],
   highlights: [
