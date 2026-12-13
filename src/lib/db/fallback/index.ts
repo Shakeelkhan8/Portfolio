@@ -111,7 +111,7 @@ export function getFallbackExperience(): ExperienceRecord[] {
     location: entry.location,
     startDate: entry.startDate,
     endDate: entry.endDate,
-    description: null,
+    description: entry.summary ?? null,
     featured: entry.featured ?? false,
     displayOrder: index,
     highlights: [...entry.highlights],

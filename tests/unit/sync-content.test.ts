@@ -122,6 +122,34 @@ describe("content sync", () => {
     ]);
   });
 
+  it("syncs each role's summary into experiences.description", () => {
+    const live: Snapshot = {
+      ...liveSnapshot(),
+      experiences: [
+        {
+          id: "exp-elityx",
+          legacy_id: "elityx",
+          company: "Elityx",
+          role: "Full Stack Developer (backend focus)",
+          location: "Islamabad, Pakistan",
+          start_date: "2025-11-01",
+          end_date: null,
+          description: null,
+          featured: true,
+          display_order: 0,
+        },
+      ],
+    };
+
+    const update = planFor(planFromSeed(live), "experiences").updates.find(
+      (item) => item.row.legacy_id === "elityx",
+    );
+
+    expect(update?.changed).toContain("description");
+    expect(update?.row.description).toMatch(/^Multi-tenant logistics/);
+    expect(update?.row.id).toBe("exp-elityx");
+  });
+
   it("is a no-op the second time", () => {
     const first = planFromSeed(liveSnapshot());
     const synced = afterApply(liveSnapshot(), first);

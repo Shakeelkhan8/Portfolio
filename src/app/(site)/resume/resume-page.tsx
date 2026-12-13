@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/shared/button-link";
+import { plainHighlight } from "@/lib/highlight";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { PageHeader } from "@/components/shared/page-header";
@@ -108,9 +109,9 @@ export default async function ResumePage() {
                   {formatDateRange(currentRole.startDate, currentRole.endDate)} ·{" "}
                   {currentRole.location}
                 </Text>
-                {currentRole.highlights[0] ? (
+                {currentRole.summary || currentRole.highlights[0] ? (
                   <Text size="sm" muted leading="relaxed">
-                    {currentRole.highlights[0]}
+                    {currentRole.summary ?? plainHighlight(currentRole.highlights[0])}
                   </Text>
                 ) : null}
               </div>
