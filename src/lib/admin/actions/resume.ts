@@ -54,13 +54,6 @@ export async function upsertResumeVersionAction(
     return { error: "Resume files must be PDF documents." };
   }
 
-  if (parsed.data.isActive) {
-    await supabase
-      .from("resume_versions")
-      .update({ is_active: false })
-      .neq("id", typeof id === "string" ? id : "");
-  }
-
   const payload = {
     title: parsed.data.title,
     file_media_id: parsed.data.fileMediaId,
@@ -68,6 +61,7 @@ export async function upsertResumeVersionAction(
     is_active: parsed.data.isActive ?? false,
   };
 
+  let savedId: string;
   if (typeof id === "string" && id.length > 0) {
     const { error } = await supabase
       .from("resume_versions")
@@ -75,6 +69,7 @@ export async function upsertResumeVersionAction(
       .eq("id", id);
 
     if (error) return { error: error.message };
+    savedId = id;
     await logAdminAction(supabase, user.id, "update", id);
   } else {
     const { data, error } = await supabase
@@ -84,7 +79,25 @@ export async function upsertResumeVersionAction(
       .single();
 
     if (error) return { error: error.message };
+    savedId = data.id;
     await logAdminAction(supabase, user.id, "create", data.id);
+  }
+
+  // Deactivate the others only after this row is saved, using its real id. A new version
+  // has no id before the insert, and the old `.neq("id", "")` was rejected by Postgres as
+  // an invalid uuid without the error being checked, so the previous version stayed active
+  // and kept being served. Saving first also means a failed save never leaves the site
+  // with no active resume.
+  if (parsed.data.isActive) {
+    const { error } = await supabase
+      .from("resume_versions")
+      .update({ is_active: false })
+      .neq("id", savedId);
+
+    if (error) {
+      revalidateAfterResumeChange();
+      return { error: `Saved, but other versions are still active: ${error.message}` };
+    }
   }
 
   revalidateAfterResumeChange();
