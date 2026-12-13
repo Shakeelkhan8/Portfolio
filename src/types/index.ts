@@ -51,6 +51,10 @@ export type ExperienceEntry = {
   endDate: string | null;
   highlights: string[];
   featured?: boolean;
+  /** One or two sentences on the product and the scope of the role, shown above the highlights. */
+  summary?: string;
+  /** Slug of the case study that tells this role's story in depth. */
+  caseStudySlug?: string;
 };
 
 export type SkillGroup = {

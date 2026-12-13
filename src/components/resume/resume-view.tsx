@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { HighlightText } from "@/components/experience/highlight-text";
 import { Separator } from "@/components/ui/separator";
 import { Heading } from "@/components/typography/heading";
 import { Text } from "@/components/typography/text";
@@ -27,7 +28,8 @@ export function ResumeView({
     <div className="space-y-10">
       <header className="space-y-2 pb-2">
         <Heading as="h2" size="lg" balance={false}>
-          {site.legalName}
+          {/* Same name as the rest of the site and LinkedIn (user, 2026-12-13). */}
+          {site.name}
         </Heading>
         <Text className="font-medium">{site.title}</Text>
         <Text size="sm" muted>
@@ -83,10 +85,15 @@ export function ResumeView({
                 {entry.location}
               </Text>
             </div>
+            {entry.summary ? (
+              <Text size="sm" leading="relaxed" className="text-foreground/85">
+                {entry.summary}
+              </Text>
+            ) : null}
             <ul className="list-disc space-y-1 pl-5">
               {entry.highlights.map((item) => (
                 <li key={item.slice(0, 40)} className="text-sm text-muted-foreground">
-                  {item}
+                  <HighlightText text={item} />
                 </li>
               ))}
             </ul>

@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { plainHighlight } from "@/lib/highlight";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Text } from "@/components/typography/text";
 import { Heading } from "@/components/typography/heading";
@@ -46,7 +47,7 @@ export function ExperienceSnapshot({
             {current.location}
           </Text>
           <Text size="sm" muted leading="relaxed" className="mb-7 max-w-2xl">
-            {current.highlights[0]}
+            {current.summary ?? plainHighlight(current.highlights[0] ?? "")}
           </Text>
           <ButtonLink
             href={routes.experience}

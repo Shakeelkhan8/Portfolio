@@ -21,7 +21,12 @@ describe("seed content payload", () => {
     expect(payload.siteSettings.site_name).toBe("Shakeel Khan");
     expect(payload.projects).toHaveLength(8);
     expect(payload.articles).toHaveLength(2);
-    expect(payload.experience).toHaveLength(6);
+    // Internships were dropped on 2026-12-13, matching the CV.
+    expect(payload.experience).toHaveLength(4);
+    // The summary above each role is seeded into experiences.description.
+    expect(
+      payload.experience.find((entry) => entry.legacy_id === "elityx")?.description,
+    ).toMatch(/^Multi-tenant logistics and dispatch SaaS/);
     expect(payload.skillGroups).toHaveLength(9);
     expect(payload.navigation.length).toBeGreaterThan(0);
     expect(payload.privacyPage.slug).toBe("privacy");

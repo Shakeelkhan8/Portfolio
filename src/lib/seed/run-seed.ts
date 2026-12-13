@@ -263,6 +263,7 @@ export async function runSeed(
         location: entry.location,
         start_date: entry.start_date,
         end_date: entry.end_date,
+        description: entry.description,
         featured: entry.featured,
         display_order: entry.display_order,
       })

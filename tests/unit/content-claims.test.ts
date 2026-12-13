@@ -100,18 +100,23 @@ describe("public content claims", () => {
   });
 
   // "Full Stack Developer & Software Engineer" is the chosen professional
-  // title (user's decision, 2026-11-19). The timeline is a factual record,
-  // so every role there stays the employer's official title.
-  it("keeps official job titles in the experience timeline", () => {
-    const roles = getSeedPayload().experience.map((entry) => entry.role);
-    const elityx = getSeedPayload().experience.find(
-      (entry) => entry.legacy_id === "elityx",
-    );
+  // title (user's decision, 2026-11-19). Job titles in the timeline match the
+  // master CV and LinkedIn: "Senior Full Stack Developer" at Elityx (the
+  // official title is Full Stack Developer; the user accepted that risk, and on
+  // 2026-12-13 chose to use it on the site too) and "Backend Engineer" at Hum.
+  // No other title may be inflated.
+  it("keeps job titles the same as the CV and LinkedIn", () => {
+    const experience = getSeedPayload().experience;
+    const roleOf = (id: string) =>
+      experience.find((entry) => entry.legacy_id === id)?.role;
 
-    expect(elityx?.role).toBe("Full Stack Developer (backend focus)");
-    expect(roles.filter((role) => /senior|architect|lead/i.test(role))).toEqual(
-      [],
-    );
+    expect(roleOf("elityx")).toBe("Senior Full Stack Developer");
+    expect(roleOf("hum-network")).toBe("Backend Engineer");
+    expect(
+      experience
+        .map((entry) => entry.role)
+        .filter((role) => /architect|lead|principal|staff|head/i.test(role)),
+    ).toEqual([]);
   });
 });
 
