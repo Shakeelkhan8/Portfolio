@@ -1,3 +1,14 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
+# Patched versions of build-time dependencies (Sentry's bundler plugin, Next's PostCSS),
+# kept within each package's current major so nothing upstream breaks. Drop an entry once
+# its parent package ships the fix itself.
+overrides:
+  "fast-uri@3": "^3.1.9"
+  "brace-expansion@5": "^5.0.12"
+  "browserslist@4": "^4.28.7"
+  "source-map-js@1": "^1.2.2"
+  "baseline-browser-mapping@2": "^2.11.0"
+  "terser@5": "^5.51.3"
+  "glob@13": "^13.0.7"
