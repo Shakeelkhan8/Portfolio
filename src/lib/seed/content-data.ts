@@ -218,6 +218,7 @@ export function getSeedPayload() {
       location: entry.location,
       start_date: parseMonthDate(entry.startDate),
       end_date: entry.endDate ? parseMonthDate(entry.endDate) : null,
+      description: entry.summary ?? null,
       featured: entry.featured ?? false,
       display_order: index,
       highlights: entry.highlights,

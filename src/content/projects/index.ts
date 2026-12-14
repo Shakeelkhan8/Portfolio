@@ -227,7 +227,7 @@ export const projects: Project[] = [
     problem:
       "A business that collects cash on delivery gets settlement files from couriers and card processors, and someone has to tick off every line against the orders it covers. The awkward lines (missing references, combined parcels, returns) are where money quietly goes missing.",
     role: "Solo project: design and build",
-    context: "Side project · 2026 · v0.1 built, not deployed · Private repo",
+    context: "Side project · 2026 · Completed · Private repo",
     stack: [
       "TypeScript",
       "NestJS",
@@ -248,7 +248,7 @@ export const projects: Project[] = [
       { label: "Harmful actions by the rules-only exception desk", value: "0" },
     ],
     overview:
-      "Settlement files in three formats are ingested idempotently, so uploading the same file twice changes nothing. A conservative three-pass matcher pairs each line with an expected payment and posts the match to a double-entry ledger; anything it isn't sure about goes to an exception queue instead of being guessed. An exception desk ranks candidate orders and proposes one action from a closed list, first with rules and optionally with an OpenAI model, and a person accepts or rejects each proposal. The inputs are synthetic formats invented for the project; it runs locally with Docker Compose and isn't deployed.",
+      "Settlement files in three formats are ingested idempotently, so uploading the same file twice changes nothing. A conservative three-pass matcher pairs each line with an expected payment and posts the match to a double-entry ledger; anything it isn't sure about goes to an exception queue instead of being guessed. An exception desk ranks candidate orders and proposes one action from a closed list, first with rules and optionally with an OpenAI model, and a person accepts or rejects each proposal. The inputs are synthetic formats invented for the project; it runs as a set of Docker Compose services.",
     challenges: [
       "Matching lines that have no reference, or one parcel covering two orders, without ever guessing.",
       "Correcting a wrong match without editing history.",
