@@ -120,8 +120,8 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const aboutIntro = [
-  "I'm Shakeel, a full stack developer and software engineer working in Laravel, PHP and PostgreSQL. Most of what I build is the part of a product nobody sees until it breaks: payment webhooks, ledgers, tenant isolation, scheduled jobs and the integrations between them.",
-  "On a live logistics SaaS, I designed the financial engine (double-entry ledger, invoicing, reconciliation and card payments), the tenant-isolation layer, and a deploy gate that blocks any release if the payment tests fail.",
-  "How I work: scope and price are confirmed in writing before I start, you get a short progress update every working day, every fix ships with a test that proves it, and the handover notes are written for whoever maintains the code next. For agencies the work is white-label, with an NDA on request, and I never contact your client.",
+  "I'm Shakeel, a software engineer with 5+ years of hands-on experience across the full stack, in PHP/Laravel, Node.js, TypeScript, React and PostgreSQL. I'm most useful where a product has to be right, not just shipped: multi-tenant SaaS, integrations with other systems, money and data that must add up, and features that keep working under real load.",
+  "At Elityx I designed the core flows of a logistics SaaS now used by 10+ companies, built its dispatch, financial and integration layers, and mentored the developers who joined. Before that I built the systems that put live data on air at Hum Network.",
+  "I write down decisions so the next engineer can carry on, every fix ships with a test that proves it, and I stay with what I ship after launch: monitoring, fixes and steady improvement. I'm open to full-time roles, and to well-scoped project work.",
   "Tell me what you need, and I'll tell you honestly whether I'm the right fit.",
 ];

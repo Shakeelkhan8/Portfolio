@@ -8,6 +8,7 @@ import {
   getFallbackExperience,
 } from "@/lib/db/fallback";
 import { toIsoMonth } from "@/lib/db/mappers/site";
+import { experienceCaseStudies } from "@/content/experience";
 import type {
   AchievementRecord,
   EducationRecord,
@@ -88,6 +89,8 @@ export async function getExperience(): Promise<ExperienceEntry[]> {
     endDate: record.endDate,
     highlights: record.highlights,
     featured: record.featured,
+    summary: record.description ?? undefined,
+    caseStudySlug: experienceCaseStudies[record.legacyId ?? ""],
   }));
 }
 

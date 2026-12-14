@@ -43,7 +43,7 @@ export default async function ContactPage() {
       <PageHeader
         title="Contact"
         heading="Have something to build or fix? Let's talk."
-        description="Whether it's a role to fill, a web or mobile app to build, a payment integration, a slow or buggy app to fix, or an AI feature, tell me what you need."
+        description="Hiring for a role, or have a product to build or improve? Tell me about it and I'll reply within one working day."
       >
         <AvailabilityBadge site={site} />
       </PageHeader>

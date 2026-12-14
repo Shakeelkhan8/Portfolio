@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(ctx, {
     title: "Projects and case studies",
     description:
-      "Backend case studies by Shakeel Khan: a multi-tenant dispatch SaaS, reporting automation, ISP billing, and open-source Laravel side projects.",
+      "Case studies by Shakeel Khan: a multi-tenant dispatch SaaS, real-time broadcast data and reporting, payment reconciliation and AI side projects, with the decisions and trade-offs behind each.",
     path: routes.projects,
   });
 }

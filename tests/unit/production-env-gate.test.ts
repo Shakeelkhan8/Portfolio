@@ -75,7 +75,10 @@ describe("production env gate", () => {
     await expect(register()).resolves.toBeUndefined();
     expect(errorLog).toHaveBeenCalledTimes(1);
     expect(String(errorLog.mock.calls[0]?.[0])).toContain("CONTACT_IP_SALT");
-  });
+    // The first import of instrumentation loads @sentry/nextjs cold, which can
+    // pass vitest's 5 s default on a busy machine. This test checks behaviour,
+    // not speed, so it gets more room.
+  }, 20_000);
 
   it("production build fails on a bad production env", async () => {
     useProductionEnv({ CONTACT_IP_SALT: undefined });

@@ -1,21 +1,30 @@
 import type { ExperienceEntry, Education, Accomplishment } from "@/types";
 
+/**
+ * Experience as a senior portfolio shows it (user, 2026-12-13): a summary of the
+ * product and scope, then a few outcome-first highlights with a bold label, and a
+ * link to the case study that tells the story in depth. No technology list at
+ * the end of each role. Internships were dropped; the CV has none either.
+ * Every fact matches the master CV (v20).
+ */
 export const experience: ExperienceEntry[] = [
   {
     id: "elityx",
-    role: "Full Stack Developer (backend focus)",
+    role: "Senior Full Stack Developer",
     company: "Elityx",
     location: "Islamabad, Pakistan",
     startDate: "2025-11",
     endDate: null,
     featured: true,
+    summary:
+      "Multi-tenant logistics and dispatch SaaS used by 10+ delivery companies in Saudi Arabia, and Sakani Naglah, a furniture-moving booking platform. I designed the platform's core flows, was its primary backend engineer through early growth, and onboarded and mentored the four developers who joined.",
     highlights: [
-      "Primary engineer for the first seven months on a live multi-tenant dispatch and settlement platform for logistics companies in Saudi Arabia.",
-      "Designed and built the financial engine: a double-entry ledger, invoicing, reconciliation and card payments through EdfaPay.",
-      "Added the payments test gate that runs before every production deploy, so a broken money path can't ship.",
-      "Built the tenant-isolation layer that keeps each client company's data separate.",
-      "Designed the inbound integration framework that client integrations plug into, and work on the WASL government integration.",
-      "Built the first versions of the dispatch engine and two of the platform's service lines.",
+      "**Auto-dispatch.** About half of all shipments are now assigned with no dispatcher: the engine batches shipments into delivery runs and checks each driver against 12 eligibility constraints.",
+      "**Financial core.** COD reconciliation went from hours to under an hour, on a double-entry ledger with idempotent postings I designed. I also fixed a race that could pay a merchant twice.",
+      "**Platform.** Tenant isolation by default for every query, white-label subdomains for 3PL partners, and the REST APIs behind the operations portal and the drivers' app.",
+      "**Integrations.** An integration framework other engineers extended (Odoo), EdfaPay payments, Shopify, Salla and Zid store sync, and WASL compliance-API features.",
+      "**Frontend.** Built the Sakani Naglah React and TypeScript frontend end to end, including a HyperPay checkout that resumes interrupted payments.",
+      "**Releases.** A deployment gate runs the payment tests before every release and has already stopped faulty releases.",
     ],
   },
   {
@@ -33,58 +42,45 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "hum-network",
-    role: "Backend Developer",
+    role: "Backend Engineer",
     company: "Hum Network Limited",
     location: "Islamabad, Pakistan",
     startDate: "2023-09",
     endDate: "2025-10",
+    summary:
+      "Built the backend behind Hum Network's internal reporting, newsroom tooling and live on-air data: the systems that put market prices, headlines and election results on screen during live broadcasts, including the 2024 general election coverage.",
     highlights: [
-      "Automated a manual Excel reporting process with on-demand Excel and PDF reports, saving 100+ operational hours a month.",
-      "Developed enterprise backend APIs and database architecture for seamless JSON integration with Ross XPression to automate live TV data workflows.",
-      "Integrated WebSockets and Socket.IO for real-time data synchronisation across internal applications.",
-      "Implemented RBAC access control and secure authentication flows for sensitive organisational data.",
+      "**Reporting automation.** Eliminated 100+ staff hours of manual Excel work every month with a full-stack Laravel reporting platform: searchable broadcast data and one-click Excel and PDF exports, validated against the manual reports before the switch.",
+      "**Real-time on-air data.** Built the Node.js and Socket.IO pipelines that put live PSX market data on air within about 5 seconds and feed fuel prices, gold rates and weather straight into Ross XPression broadcast graphics.",
+      "**Newsroom platform.** Gave editors one system to run tickers, headers and prompter scripts for live shows; its JSON feed drives the on-air graphics with no manual hand-off.",
+      "**Election 2024.** Co-built the end-to-end results system for live general-election coverage in PHP: role-based data entry with audit logging, feeding public results pages and on-air graphics.",
     ],
   },
   {
     id: "iprofessional",
     role: "Web Developer",
     company: "iProfessional Inc.",
-    location: "Rawalpindi, Pakistan",
+    location: "Houston, TX, USA (Remote)",
     startDate: "2022-10",
     endDate: "2023-08",
+    summary:
+      "US digital agency. Custom CRM features and reusable website components for client projects.",
     highlights: [
-      "Built custom CRM modules in Laravel to manage client interactions, automate follow-ups, and improve lead conversion tracking.",
-      "Delivered a component library of 20+ reusable Elementor blocks for WordPress, reducing frontend development time by 30%.",
-      "Customised and maintained e-commerce sites with WooCommerce, integrating payment gateways and streamlining checkout flows.",
-    ],
-  },
-  {
-    id: "hum-intern",
-    role: "Web Developer (Internship)",
-    company: "Hum Network Limited",
-    location: "Islamabad, Pakistan",
-    startDate: "2022-07",
-    endDate: "2022-09",
-    highlights: [
-      "Built and maintained website content using HTML, CSS, and WordPress; customised themes using PHP.",
-    ],
-  },
-  {
-    id: "genesis",
-    role: "Frontend Developer (Internship)",
-    company: "Genesis Engineering",
-    location: "Rawalpindi, Pakistan",
-    startDate: "2021-01",
-    endDate: "2021-06",
-    highlights: [
-      "Gained foundational experience in frontend development using HTML, CSS, Bootstrap, and Git.",
+      "**CRM.** Built custom Laravel CRM modules and REST API integrations with third-party platforms, automating client follow-ups and lead tracking across multiple client deployments.",
+      "**Components.** A library of 20+ reusable WordPress blocks cut front-end build time on client projects by about 30%.",
     ],
   },
 ];
 
+/** Experience id → the case study that tells that role's story in depth. */
+export const experienceCaseStudies: Record<string, string> = {
+  elityx: "dispatch-management-saas",
+  "hum-network": "enterprise-reporting-automation",
+};
+
 export const education: Education = {
-  degree: "BSc Software Engineering",
-  institution: "SZABIST University",
+  degree: "BS Software Engineering",
+  institution: "SZABIST",
   location: "Islamabad, Pakistan",
   startDate: "2019-11",
   endDate: "2024-02",
@@ -92,18 +88,19 @@ export const education: Education = {
 
 export const accomplishments: Accomplishment[] = [
   {
-    text: "Automated Hum Network's manual Excel reporting, saving 100+ operational hours a month.",
+    text: "Built an auto-dispatch engine that assigns about half of all shipments on a SaaS used by 10+ logistics companies.",
   },
   {
-    text: "Designed the financial engine of a live multi-tenant logistics SaaS: double-entry ledger, invoicing, reconciliation and card payments.",
+    text: "Cut COD reconciliation from hours to under an hour with a double-entry financial core.",
   },
   {
-    text: "Reduced frontend development time by 30% at iProfessional with a reusable 20+ block component library.",
+    text: "Saved Hum Network 100+ staff hours a month by automating manual Excel reporting.",
   },
   {
-    text: "Added a payments test gate that blocks any production deploy when the payment tests fail.",
+    text: "Put live PSX market data on air within about 5 seconds with real-time Node.js pipelines.",
   },
 ];
 
+/** Same summary as the master CV (v20). */
 export const resumeSummary =
-  "Full stack software engineer, building for the web since 2021 and full-time with PHP and Laravel since 2022. I build SaaS platforms, web applications and APIs, and the integrations and AI features around them, in PHP/Laravel, TypeScript/Node.js and React. Currently a full stack developer (backend focus) at Elityx on a multi-tenant logistics SaaS for the Saudi market.";
+  "A software engineer with 5+ years of hands-on experience delivering scalable, secure and maintainable software across the full stack. Skilled in PHP/Laravel, Node.js, TypeScript, React and PostgreSQL, and comfortable owning a product from architecture and API design to deployment, monitoring and support. Experienced in multi-tenant SaaS, third-party and payment integrations, data integrity and concurrency-safe systems, working closely with product and business teams.";
