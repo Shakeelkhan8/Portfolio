@@ -93,8 +93,8 @@ function PullQuote({
 
 /**
  * Client and colleague testimonials (CMS `testimonials`, visible and
- * featured only). Only genuine, permitted testimonials belong in the data;
- * see docs/testimonial-requests.md for how new ones are collected.
+ * featured only). Only genuine testimonials, published with the writer's
+ * permission, belong in the data.
  *
  * One quote is a pull-quote in the display face: one real voice, given room,
  * carries more weight than a small paragraph in a grid. From two quotes on,
