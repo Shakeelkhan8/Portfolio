@@ -10,7 +10,7 @@ import type { ExperienceEntry, Education, Accomplishment } from "@/types";
 export const experience: ExperienceEntry[] = [
   {
     id: "elityx",
-    role: "Senior Full Stack Developer",
+    role: "Senior Backend Engineer",
     company: "Elityx",
     location: "Islamabad, Pakistan",
     startDate: "2025-11",
