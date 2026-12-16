@@ -98,7 +98,12 @@ export const projects: Project[] = [
     ],
     tags: ["Side project", "Billing", "Networking"],
     featured: true,
-    links: [],
+    links: [
+      {
+        label: "Case study on GitHub",
+        href: "https://github.com/Shakeelkhan8/keystone-case-study",
+      },
+    ],
     metrics: [],
     overview:
       "Keystone owns a subscriber's service state end to end: it creates the account in RADIUS, enforces suspension on the live session through CoA and Disconnect, and restores service the moment a payment is recorded. Billing runs on an append-only ledger, and reminders and cut-offs follow a grace period the ISP chooses. Nothing is cut off by default.",
@@ -227,7 +232,7 @@ export const projects: Project[] = [
     problem:
       "A business that collects cash on delivery gets settlement files from couriers and card processors, and someone has to tick off every line against the orders it covers. The awkward lines (missing references, combined parcels, returns) are where money quietly goes missing.",
     role: "Solo project: design and build",
-    context: "Side project · 2026 · Completed · Private repo",
+    context: "Side project · 2026 · Completed · Public repo",
     stack: [
       "TypeScript",
       "NestJS",
@@ -241,7 +246,12 @@ export const projects: Project[] = [
     ],
     tags: ["Side project", "Data pipelines", "AI"],
     featured: false,
-    links: [],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/Shakeelkhan8/fintech-reconciliation-platform",
+      },
+    ],
     metrics: [
       { label: "Wrong matches on a 400-line labelled test set", value: "0" },
       { label: "Exceptions with the right order in the top 5 candidates", value: "133 of 133" },
@@ -450,7 +460,7 @@ export const projects: Project[] = [
     problem:
       "I wanted a portfolio I could keep current without touching code, that stays up even when its database doesn't, and that doesn't turn its contact form into a spam endpoint.",
     role: "Solo project: design, build and deploy",
-    context: "Side project · 2026 · Private repo",
+    context: "Side project · 2026 · Public repo",
     stack: [
       "Next.js 16",
       "React 19",
@@ -462,7 +472,12 @@ export const projects: Project[] = [
     ],
     tags: ["Side project", "Frontend", "CMS"],
     featured: false,
-    links: [],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/Shakeelkhan8/Portfolio",
+      },
+    ],
     metrics: [{ label: "Content areas editable in the admin", value: "21" }],
     overview:
       "Public pages are server-rendered Next.js App Router routes that read from Supabase (Postgres, Auth and Storage). A separate admin panel manages 21 content areas, from projects and experience to navigation, SEO defaults and the contact inbox. Each edit revalidates only the cache tags it touches, so changes go live without a rebuild.",

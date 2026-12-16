@@ -51,9 +51,15 @@ const unsupportedClaims: Array<[string, RegExp]> = [
 
 /**
  * GitHub repos a visitor can actually open. Checked with `gh repo view` on
- * 2026-11-05; vantage went private on 2026-11-03, so its link 404s.
+ * 2026-12-16; vantage went private on 2026-11-03, so its link 404s. Keystone's
+ * code stays private; only its case study is public.
  */
-const publicRepos = ["ai-mentor-health"];
+const publicRepos = [
+  "ai-mentor-health",
+  "fintech-reconciliation-platform",
+  "keystone-case-study",
+  "Portfolio",
+];
 
 const publicText = JSON.stringify({
   seed: getSeedPayload(),
