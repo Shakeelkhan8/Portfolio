@@ -107,16 +107,17 @@ describe("public content claims", () => {
 
   // "Full Stack Developer & Software Engineer" is the chosen professional
   // title (user's decision, 2026-11-19). Job titles in the timeline match the
-  // master CV and LinkedIn: "Senior Full Stack Developer" at Elityx (the
-  // official title is Full Stack Developer; the user accepted that risk, and on
-  // 2026-12-13 chose to use it on the site too) and "Backend Engineer" at Hum.
-  // No other title may be inflated.
+  // master CV and LinkedIn: "Senior Backend Engineer" at Elityx (the official
+  // title is Full Stack Developer; the user accepted that risk, and on
+  // 2026-12-16 changed it from "Senior Full Stack Developer" on the CV, the
+  // site and LinkedIn together) and "Backend Engineer" at Hum. No other title
+  // may be inflated.
   it("keeps job titles the same as the CV and LinkedIn", () => {
     const experience = getSeedPayload().experience;
     const roleOf = (id: string) =>
       experience.find((entry) => entry.legacy_id === id)?.role;
 
-    expect(roleOf("elityx")).toBe("Senior Full Stack Developer");
+    expect(roleOf("elityx")).toBe("Senior Backend Engineer");
     expect(roleOf("hum-network")).toBe("Backend Engineer");
     expect(
       experience
