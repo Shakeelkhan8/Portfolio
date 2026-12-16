@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site for [Shakeel Khan](https://github.com/Shakeelkhan8) — Senior Backend Engineer. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Supabase CMS.
+Personal portfolio site for [Shakeel Khan](https://github.com/Shakeelkhan8), a full stack software engineer. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4 and Supabase. Live at [shakeelkhan.vercel.app](https://shakeelkhan.vercel.app).
 
 **New to this project?** Start with the [Complete Setup & Deployment Guide](./docs/GUIDE.md) — step-by-step instructions for installation, configuration, customization, and deployment.
 
