@@ -84,6 +84,25 @@ test.describe("Portfolio smoke tests", () => {
     await expect(experience).toHaveAttribute("aria-current", "location");
   });
 
+  // The sections stream in behind (site)/loading.tsx, so on a slow response
+  // the header's nav mounts before they exist. Swapping #experience for a
+  // fresh node reproduces that order: the nav must still mark it.
+  test("home nav marks a section that rendered after the nav mounted", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => {
+      const section = document.getElementById("experience");
+      section?.replaceWith(section.cloneNode(true));
+    });
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    const experience = nav.getByRole("link", { name: "Experience" });
+    await experience.click();
+    await expect(page).toHaveURL(/#experience$/);
+    await expect(experience).toHaveAttribute("aria-current", "location");
+  });
+
   test("projects page lists case studies", async ({ page }) => {
     await page.goto("/projects");
     await expect(page.getByText("Dispatch Management SaaS")).toBeVisible();

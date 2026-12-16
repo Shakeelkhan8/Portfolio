@@ -20,25 +20,37 @@ export const HOME_SECTIONS = [
  * benchmark portfolio. Every other page keeps the Admin-managed main nav
  * (NavBar). Smooth scrolling and the header offset come from globals.css,
  * which also turns smooth scrolling off for reduced motion.
+ *
+ * The sections are looked up on every scroll, not observed once at mount:
+ * they stream in behind (site)/loading.tsx, so the header can hydrate before
+ * they exist, and an IntersectionObserver set up then never saw them.
  */
 export function HomeSectionNav({ className }: { className?: string }) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const visible = new Map<string, boolean>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting);
-        setActive(HOME_SECTIONS.find((section) => visible.get(section.id))?.id ?? null);
-      },
-      // A thin band across the middle of the viewport.
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    for (const section of HOME_SECTIONS) {
-      const element = document.getElementById(section.id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // A line just below the middle of the viewport.
+      const line = window.innerHeight * 0.475;
+      const current = HOME_SECTIONS.find(({ id }) => {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        return box !== undefined && box.top <= line && box.bottom > line;
+      });
+      setActive(current?.id ?? null);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   return (
