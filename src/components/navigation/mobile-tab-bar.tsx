@@ -11,10 +11,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { m } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { AppLink } from "@/components/shared/app-link";
 import { MobileNavSheet } from "@/components/navigation/mobile-nav-sheet";
+import { useSitePath } from "@/components/navigation/use-site-path";
 import { routes } from "@/config/navigation";
 import type { NavigationData, PublicSiteConfig } from "@/types/cms";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ function isTabActive(pathname: string, href: string) {
  * “More” opens the full immersive sheet (utility + social).
  */
 export function MobileTabBar({ site, navigation }: MobileTabBarProps) {
-  const pathname = usePathname();
+  const pathname = useSitePath();
   const [moreOpen, setMoreOpen] = useState(false);
 
   const tabs = useMemo(() => {

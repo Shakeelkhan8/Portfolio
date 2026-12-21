@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { AppLink } from "@/components/shared/app-link";
+import { useSitePath } from "@/components/navigation/use-site-path";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 
@@ -12,7 +12,7 @@ type NavLinkProps = {
 };
 
 export function NavLink({ item, className, onClick }: NavLinkProps) {
-  const pathname = usePathname();
+  const pathname = useSitePath();
   const isActive =
     item.href === "/"
       ? pathname === "/"
