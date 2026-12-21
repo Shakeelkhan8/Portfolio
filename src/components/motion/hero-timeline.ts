@@ -1,24 +1,11 @@
 /**
- * Shared cinematic timeline for the home hero (seconds from mount).
+ * Shared timeline for the home hero (seconds from mount).
  *
- * Story:
- *   silence → spark → gather → awaken → identity → presence
- *
- * The orb tells the story; the type does not wait for it. Copy, actions and
- * the header land in the first second so the page is readable (and its LCP
- * element painted) while the orb is still gathering behind it.
+ * Copy, actions and the header land in the first second so the page is
+ * readable (and its LCP element painted) straight away; the dispatch board
+ * fades in just after the actions.
  */
 export const HERO = {
-  /** Anticipation in darkness */
-  silence: 0.2,
-  /** First light appears */
-  spark: 0.8,
-  /** Particles discover form */
-  gather: 1.8,
-  /** Spark becomes a world */
-  awaken: 2.8,
-  /** Settles into living presence */
-  live: 3.6,
   /** Typography chapter: starts almost immediately, sequenced in ~0.8s. */
   type: {
     header: 0,

@@ -75,3 +75,20 @@ Motion explains structure or confirms an action; it is never decoration.
   supported, otherwise static).
 - Hover states move a few pixels or change one colour. Nothing bounces.
 - Reduced motion turns movement off; the page is complete at rest.
+
+### The hero visual (Dec 2026)
+
+The particle star was replaced by a small simulated **dispatch board**
+(`src/components/home/dispatch-board.tsx`). A starfield said nothing about
+the work, and research on engineer portfolios found decorative motion reads
+as template work for backend roles. The board shows one real idea from the
+work instead: the next shipment is checked against each driver's
+eligibility rules, rejected drivers say why, and the job lands on the
+least-loaded eligible one.
+
+- It is labelled "Simulated"; only the caption's two facts are real.
+- Motion is colour and opacity, one allocation every few seconds, paused
+  off screen and in hidden tabs, and off with reduced motion.
+- Amber marks only the job being placed and where it lands.
+- Shown from `xl` up, beside the name. Below that there is no room for it
+  without crowding the copy, so the hero is type only.

@@ -17,7 +17,7 @@ import {
 } from "react";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Container } from "@/components/layout/container";
-import { HeroOrb } from "@/components/motion/hero-orb";
+import { DispatchBoard } from "@/components/home/dispatch-board";
 import { HERO } from "@/components/motion/hero-timeline";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -81,8 +81,10 @@ function nameLines(name: string): [string, string | null] {
  * role and areas of expertise under it, the intro, the actions with
  * availability, then the proof points as a ruled line along the bottom of
  * the first screen. The header hides its wordmark at the top of this page
- * (see Header), so the name still appears once. The particle star sits to
- * the right as the visual, warm at its core, and drifts away as you scroll.
+ * (see Header), so the name still appears once. From xl up a simulated
+ * dispatch board sits to the right as the visual: the kind of system the
+ * work is about, in place of the decorative particle star it replaced.
+ * Below xl there's no room beside the name, so the hero is type only.
  */
 export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -114,9 +116,6 @@ export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
     mass: 0.4,
   });
 
-  const orbY = useTransform(smooth, [0, 1], [0, mobile ? 48 : 120]);
-  const orbScale = useTransform(smooth, [0, 1], [1, mobile ? 1.12 : 1.3]);
-  const orbOpacity = useTransform(smooth, [0, 0.8], [1, 0.05]);
   const contentOpacity = useTransform(smooth, [0, 0.55], [1, 0]);
 
   return (
@@ -124,28 +123,7 @@ export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
       ref={sectionRef}
       className="relative flex min-h-[calc(100svh-var(--header-height)-var(--mobile-tab-bar-height))] w-full max-w-full flex-col overflow-x-clip md:min-h-[calc(100svh-var(--header-height))]"
     >
-      {/*
-        The star: upper right on phones (behind the copy, dimmed by the scrim
-        below), the right half of the hero from md up. Clipped to the
-        section, never 100vw, so it can't cause horizontal scroll.
-      */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <m.div
-          aria-hidden="true"
-          className="absolute -top-[6%] -right-[30%] h-[62%] w-[110%] origin-center will-change-transform md:top-0 md:-right-[6%] md:h-full md:w-[62%]"
-          style={
-            prefersReducedMotion
-              ? undefined
-              : { y: orbY, scale: orbScale, opacity: orbOpacity }
-          }
-        >
-          <HeroOrb />
-        </m.div>
-        {/* Keeps the copy readable where it overlaps the star. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,var(--background)_78%)] md:bg-[linear-gradient(90deg,var(--background)_0%,color-mix(in_oklch,var(--background)_82%,transparent)_38%,transparent_70%)]"
-        />
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent,var(--background))]"
@@ -157,134 +135,158 @@ export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
       </div>
 
       <Container className="relative z-10 flex flex-1 flex-col">
-        <m.div
-          className="flex flex-1 flex-col justify-center pt-8 pb-8 sm:pt-10 md:pb-10"
-          style={
-            prefersReducedMotion
-              ? undefined
-              : // Opacity only: translateY on this text tree softens glyphs on mobile GPUs.
-                { opacity: contentOpacity }
-          }
-        >
-          {/*
+        <div className="flex flex-1 items-center gap-14">
+          <m.div
+            className="flex min-w-0 flex-1 flex-col justify-center pt-8 pb-8 sm:pt-10 md:pb-10"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : // Opacity only: translateY on this text tree softens glyphs on mobile GPUs.
+                  { opacity: contentOpacity }
+            }
+          >
+            {/*
             The name is the h1, set as a wordmark: the first name in a firm
             weight, the rest light and quieter, offset under it. Each line is
             its own reveal; the h1 carries the full name as its accessible
             name so it reads once, not word by word.
           */}
-          <h1
-            aria-label={site.name}
-            className="font-heading text-hero-name font-semibold font-stretch-semi-expanded text-foreground"
-          >
-            <span aria-hidden="true" className="block">
-              <TextReveal as="span" text={firstName} delay={HERO.type.name} />
-            </span>
-            {restOfName ? (
-              <span
-                aria-hidden="true"
-                className="block pl-[0.6em] font-light text-foreground/55 sm:pl-[1.1em]"
-              >
-                <TextReveal
-                  as="span"
-                  text={restOfName}
-                  delay={HERO.type.name + 0.12}
-                />
+            <h1
+              aria-label={site.name}
+              className="font-heading text-hero-name font-semibold font-stretch-semi-expanded text-foreground"
+            >
+              <span aria-hidden="true" className="block">
+                <TextReveal as="span" text={firstName} delay={HERO.type.name} />
               </span>
-            ) : null}
-          </h1>
+              {restOfName ? (
+                <span
+                  aria-hidden="true"
+                  className="block pl-[0.6em] font-light text-foreground/55 sm:pl-[1.1em]"
+                >
+                  <TextReveal
+                    as="span"
+                    text={restOfName}
+                    delay={HERO.type.name + 0.12}
+                  />
+                </span>
+              ) : null}
+            </h1>
 
-          <HeroFade delay={HERO.type.title} className="mt-6 sm:mt-7">
-            <p className="font-heading text-lg font-semibold tracking-[0.08em] text-foreground uppercase sm:text-xl">
-              {site.title}
-            </p>
-            {site.expertise.length > 0 ? (
-              <ul
-                aria-label="Areas of expertise"
-                className="mt-3 flex max-w-[44rem] flex-wrap gap-x-3 gap-y-1.5"
-              >
-                {site.expertise.map((area, index) => (
-                  <li
-                    key={area}
-                    className="label-mono flex items-center gap-3 text-foreground/60"
-                  >
-                    {index > 0 ? (
-                      <span aria-hidden="true" className="text-signal">
-                        •
-                      </span>
-                    ) : null}
-                    {area}
-                  </li>
+            <HeroFade delay={HERO.type.title} className="mt-6 sm:mt-7">
+              <p className="font-heading text-lg font-semibold tracking-[0.08em] text-foreground uppercase sm:text-xl">
+                {/*
+                  Each "|"-separated part stays on one line, so a narrow
+                  screen wraps between the parts, never at "Full-|Stack".
+                */}
+                {site.title.split(" | ").map((part, index) => (
+                  <span key={part}>
+                    {index > 0 ? " | " : null}
+                    <span className="whitespace-nowrap">{part}</span>
+                  </span>
                 ))}
-              </ul>
-            ) : null}
-          </HeroFade>
+              </p>
+              {site.expertise.length > 0 ? (
+                <ul
+                  aria-label="Areas of expertise"
+                  className="mt-3 flex max-w-[44rem] flex-wrap gap-x-3 gap-y-1.5"
+                >
+                  {site.expertise.map((area, index) => (
+                    <li
+                      key={area}
+                      className="label-mono flex items-center gap-3 text-foreground/60"
+                    >
+                      {index > 0 ? (
+                        <span aria-hidden="true" className="text-signal">
+                          •
+                        </span>
+                      ) : null}
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </HeroFade>
 
-          {intro ? (
-            <HeroFade delay={HERO.type.description} className="mt-5 sm:mt-6">
-              <p className="max-w-[36rem] text-lead text-pretty text-foreground/75">
-                {intro}
+            {intro ? (
+              <HeroFade delay={HERO.type.description} className="mt-5 sm:mt-6">
+                <p className="max-w-[36rem] text-lead text-pretty text-foreground/75">
+                  {intro}
+                </p>
+              </HeroFade>
+            ) : null}
+
+            <HeroFade delay={HERO.type.actions} className="mt-7 sm:mt-8">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                {primaryLabel ? (
+                  <ButtonLink
+                    href={primaryHref}
+                    size="lg"
+                    className="group min-h-12 px-6 transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+                  >
+                    {primaryLabel}
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      data-icon="inline-end"
+                    />
+                  </ButtonLink>
+                ) : null}
+                {resumeUrl ? (
+                  <a
+                    href={resumeUrl}
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "min-h-12 px-6",
+                    )}
+                  >
+                    <Download className="size-4" data-icon="inline-start" />
+                    Download resume
+                  </a>
+                ) : (
+                  <ButtonLink
+                    href={routes.resume}
+                    variant="outline"
+                    size="lg"
+                    className="min-h-12 px-6"
+                  >
+                    View resume
+                  </ButtonLink>
+                )}
+              </div>
+            </HeroFade>
+
+            {/* Availability sits under the actions it qualifies. */}
+            <HeroFade delay={HERO.type.actions + 0.08} className="mt-5">
+              <p className="label-mono inline-flex items-center gap-2.5 text-foreground/60">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    available
+                      ? "bg-success shadow-[0_0_0_3px_color-mix(in_oklch,var(--success)_22%,transparent)]"
+                      : "bg-muted-foreground",
+                  )}
+                />
+                {available ? "Available for work" : "Not taking new work"}
               </p>
             </HeroFade>
-          ) : null}
+          </m.div>
 
-          <HeroFade delay={HERO.type.actions} className="mt-7 sm:mt-8">
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              {primaryLabel ? (
-                <ButtonLink
-                  href={primaryHref}
-                  size="lg"
-                  className="group min-h-12 px-6 transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
-                >
-                  {primaryLabel}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                    data-icon="inline-end"
-                  />
-                </ButtonLink>
-              ) : null}
-              {resumeUrl ? (
-                <a
-                  href={resumeUrl}
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "min-h-12 px-6",
-                  )}
-                >
-                  <Download className="size-4" data-icon="inline-start" />
-                  Download resume
-                </a>
-              ) : (
-                <ButtonLink
-                  href={routes.resume}
-                  variant="outline"
-                  size="lg"
-                  className="min-h-12 px-6"
-                >
-                  View resume
-                </ButtonLink>
-              )}
-            </div>
+          <HeroFade
+            delay={HERO.type.actions + 0.2}
+            className="hidden shrink-0 xl:block"
+          >
+            <m.div
+              style={
+                prefersReducedMotion ? undefined : { opacity: contentOpacity }
+              }
+            >
+              <DispatchBoard className="w-[24rem]" />
+            </m.div>
           </HeroFade>
-
-          {/* Availability sits under the actions it qualifies. */}
-          <HeroFade delay={HERO.type.actions + 0.08} className="mt-5">
-            <p className="label-mono inline-flex items-center gap-2.5 text-foreground/60">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "size-1.5 rounded-full",
-                  available
-                    ? "bg-success shadow-[0_0_0_3px_color-mix(in_oklch,var(--success)_22%,transparent)]"
-                    : "bg-muted-foreground",
-                )}
-              />
-              {available ? "Available for work" : "Not taking new work"}
-            </p>
-          </HeroFade>
-        </m.div>
+        </div>
 
         {stats.length > 0 ? (
           <HeroFade delay={HERO.type.actions + 0.15} className="pb-6 sm:pb-8">
@@ -300,7 +302,9 @@ export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
                   className="flex items-baseline gap-3 sm:flex-col sm:items-start sm:gap-1.5"
                 >
                   {/* Label first in the DOM so it's read as the term; shown under the figure. */}
-                  <dt className="label-mono order-2 text-foreground/60">{stat.label}</dt>
+                  <dt className="label-mono order-2 text-foreground/60">
+                    {stat.label}
+                  </dt>
                   <dd className="order-1 font-heading text-figure font-semibold text-foreground">
                     {stat.value}
                   </dd>
