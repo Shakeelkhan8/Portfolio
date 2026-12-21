@@ -839,30 +839,85 @@
   mix-blend-mode: overlay;
 }
 
-/* Hero system map (src/components/home/system-map.tsx). */
-@keyframes map-flow {
+/* Hero system map (src/components/home/system-map.tsx). Each animation's
+   delay and duration are set inline from the flow's timeline; "both" holds
+   the start state through the delay and the end state after it. */
+@keyframes map-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
-    stroke-dashoffset: -20;
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes map-in {
+@keyframes map-hit {
+  0% {
+    border-color: color-mix(in oklch, var(--foreground) 15%, transparent);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  45% {
+    box-shadow: 0 0 0 5px color-mix(in oklch, var(--signal) 20%, transparent);
+  }
+  100% {
+    border-color: color-mix(in oklch, var(--signal) 60%, transparent);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes map-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes map-fade {
   from {
     opacity: 0;
   }
 }
 
-.map-flow {
-  animation: map-flow 1.1s linear infinite;
+@keyframes map-beacon {
+  50% {
+    opacity: 0.35;
+  }
 }
 
-.map-in {
-  animation: map-in 400ms ease-out;
+.map-draw {
+  animation-name: map-draw;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.map-hit {
+  animation-name: map-hit;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.map-bar {
+  transform-origin: left center;
+  animation-name: map-bar;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.map-fade {
+  animation-name: map-fade;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.map-beacon {
+  animation: map-beacon 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map-flow,
-  .map-in {
+  .map-draw,
+  .map-hit,
+  .map-bar,
+  .map-fade,
+  .map-beacon {
     animation: none;
   }
 }

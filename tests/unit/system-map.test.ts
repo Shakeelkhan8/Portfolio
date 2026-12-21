@@ -3,7 +3,11 @@ import {
   EDGES,
   FLOWS,
   MAP_SIZE,
+  SPAN_NAME_MAX,
   NODES,
+  TRAVEL_SHARE,
+  ZONES,
+  arrivalTimes,
   describePath,
   edgeKey,
   edgesOf,
@@ -16,7 +20,7 @@ import { skillGroups } from "@/content/skills";
 describe("hero system map", () => {
   const stack = new Set(skillGroups.flatMap((group) => group.skills));
 
-  // The map must not claim a tool the Tech stack doesn't list.
+  // The map must not claim anything the Tech stack doesn't list.
   it("only lists tools from the tech stack", () => {
     const missing = NODES.flatMap((node) =>
       node.tools
@@ -26,12 +30,38 @@ describe("hero system map", () => {
     expect(missing).toEqual([]);
   });
 
-  it("keeps every part inside the box", () => {
+  it("shortens each card's stack from its own tools", () => {
+    const unknown = NODES.flatMap((node) =>
+      node.stack
+        .split(" · ")
+        .filter((part) => !node.tools.some((tool) => tool.includes(part)))
+        .map((part) => `${node.id}: ${part}`),
+    );
+    expect(unknown).toEqual([]);
+  });
+
+  it("only names practices from the tech stack", () => {
+    const missing = FLOWS.flatMap((flow) =>
+      flow.spans
+        .filter((span) => span.practice && !stack.has(span.practice))
+        .map((span) => `${flow.label}: ${span.practice}`),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("places every part inside its zone and the box", () => {
     for (const node of NODES) {
-      expect(node.x).toBeGreaterThan(0);
-      expect(node.x).toBeLessThan(MAP_SIZE.width);
       expect(node.y).toBeGreaterThan(0);
       expect(node.y).toBeLessThan(MAP_SIZE.height);
+      const zone = ZONES.find(
+        (candidate) =>
+          node.x > candidate.x && node.x < candidate.x + candidate.width,
+      );
+      expect(zone, node.id).toBeDefined();
+    }
+    for (const zone of ZONES) {
+      expect(zone.x).toBeGreaterThanOrEqual(0);
+      expect(zone.x + zone.width).toBeLessThanOrEqual(MAP_SIZE.width);
     }
   });
 
@@ -42,6 +72,43 @@ describe("hero system map", () => {
         .map(([from, to]) => `${flow.label}: ${from}-${to}`),
     );
     expect(broken).toEqual([]);
+  });
+
+  it("keeps each trace on its timeline and its path", () => {
+    for (const flow of FLOWS) {
+      const [root, ...steps] = flow.spans;
+      expect(root, flow.label).toMatchObject({ start: 0, end: 1 });
+      expect(steps.length, flow.label).toBeGreaterThan(1);
+      for (const span of flow.spans) {
+        expect(span.start, span.name).toBeGreaterThanOrEqual(0);
+        expect(span.end, span.name).toBeLessThanOrEqual(1);
+        expect(span.end, span.name).toBeGreaterThan(span.start);
+        expect(flow.path, span.name).toContain(span.node);
+      }
+    }
+  });
+
+  it("keeps every step name short enough for the trace column", () => {
+    const long = FLOWS.flatMap((flow) =>
+      flow.spans
+        .filter((span) => span.name.length > SPAN_NAME_MAX)
+        .map((span) => span.name),
+    );
+    expect(long).toEqual([]);
+  });
+
+  // A failure is only shown when the trace also shows the recovery.
+  it("follows every failed step with a later successful one", () => {
+    for (const flow of FLOWS) {
+      flow.spans.forEach((span, index) => {
+        if (!span.failed) return;
+        const later = flow.spans.slice(index + 1);
+        expect(
+          later.some((next) => !next.failed && next.start >= span.end),
+          `${flow.label}: ${span.name}`,
+        ).toBe(true);
+      });
+    }
   });
 
   it("connects every part to something", () => {
@@ -63,6 +130,14 @@ describe("hero system map", () => {
     expect(segmentsOf(FLOWS[0]!)).toEqual([
       ["web", "api"],
       ["api", "data"],
+    ]);
+  });
+
+  it("times the signal's arrival at each part", () => {
+    expect(arrivalTimes(FLOWS[0]!)).toEqual([
+      0,
+      TRAVEL_SHARE / 2,
+      TRAVEL_SHARE,
     ]);
   });
 
