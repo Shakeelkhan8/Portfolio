@@ -8,7 +8,7 @@ import type {
 } from "@/types/cms";
 
 /** ~60 characters: name first for branded searches, then the role people search for. */
-export const DEFAULT_SEO_TITLE = `${siteConfig.name} | Full Stack Developer & Software Engineer`;
+export const DEFAULT_SEO_TITLE = `${siteConfig.name} | ${siteConfig.title}`;
 
 /** Under 160 characters so search results show it whole. */
 export const DEFAULT_SEO_DESCRIPTION =

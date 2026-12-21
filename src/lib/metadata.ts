@@ -73,8 +73,9 @@ export function buildDefaultMetadata(ctx: MetadataContext): Metadata {
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     keywords: [
-      "Full Stack Developer",
       "Software Engineer",
+      "Full-Stack Developer",
+      "Full Stack Developer",
       "Laravel Developer",
       "Node.js Developer",
       "Multi-tenant SaaS",

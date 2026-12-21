@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 
 /** The home page's sections, in page order (src/app/(site)/page.tsx). */
 export const HOME_SECTIONS = [
+  { id: "work", title: "Work" },
   { id: "about", title: "About" },
   { id: "experience", title: "Experience" },
   { id: "tech-stack", title: "Tech stack" },
-  { id: "work", title: "Work" },
   { id: "contact", title: "Contact" },
 ] as const;
 

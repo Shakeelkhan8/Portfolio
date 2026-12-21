@@ -104,11 +104,30 @@ export default async function Home() {
       </Section>
 
       {/*
-        Seven sections in a fixed order, each an anchor for the home nav
-        (src/components/navigation/home-section-nav.tsx): About, Experience,
-        Tech stack, Work, Writing (once there are enough posts), Contact.
-        Testimonials and "How I work" live on /about (2026-11-22).
+        Sections in a fixed order, each an anchor for the home nav
+        (src/components/navigation/home-section-nav.tsx): Work, About,
+        Experience, Tech stack, Writing (once there are enough posts),
+        Contact. Work comes first, straight after the hero: it is the
+        strongest proof, and a reader scanning for 30 seconds should reach
+        it before the tech-stack grid (Dec 2026). Testimonials and "How I
+        work" live on /about (2026-11-22).
       */}
+      <div id="work">
+        {/*
+          Fixed copy, not the Admin "projects" header: the section was
+          rebuilt around featured rows (src/components/home/work-section.tsx).
+        */}
+        <Section spacing="sm" className="relative">
+          <Container>
+            <SectionHeader
+              title="Work"
+              description="What I've built, what was hard about it, and how I solved it."
+            />
+            <WorkSection projects={projects} diagrams={diagrams} />
+          </Container>
+        </Section>
+      </div>
+
       <Section spacing="sm" className="relative" id="about">
         <Container>
           <AboutSnapshot education={education} />
@@ -147,31 +166,15 @@ export default async function Home() {
         </Section>
       ) : null}
 
-      <div id="work">
-        {/*
-          Fixed copy, not the Admin "projects" header: the section was
-          rebuilt around featured rows (src/components/home/work-section.tsx).
-        */}
-        <Section spacing="sm" className="relative">
-          <Container>
-            <SectionHeader
-              title="Work"
-              description="What I've built, what was hard about it, and how I solved it."
-            />
-            <WorkSection projects={projects} diagrams={diagrams} />
-          </Container>
-        </Section>
-
-        <Section spacing="sm" className="relative">
-          <Container>
-            <SectionHeader
-              title="AI integration"
-              description="Practical AI integrations for real business applications."
-            />
-            <AiSection />
-          </Container>
-        </Section>
-      </div>
+      <Section spacing="sm" className="relative">
+        <Container>
+          <SectionHeader
+            title="AI integration"
+            description="Practical AI integrations for real business applications."
+          />
+          <AiSection />
+        </Container>
+      </Section>
 
       {showWriting ? (
         <Section spacing="sm" className="relative" id="writing">
