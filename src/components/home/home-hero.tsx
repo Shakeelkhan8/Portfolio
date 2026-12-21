@@ -17,7 +17,7 @@ import {
 } from "react";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Container } from "@/components/layout/container";
-import { DispatchBoard } from "@/components/home/dispatch-board";
+import { SystemMap } from "@/components/home/system-map";
 import { HERO } from "@/components/motion/hero-timeline";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -81,9 +81,11 @@ function nameLines(name: string): [string, string | null] {
  * role and areas of expertise under it, the intro, the actions with
  * availability, then the proof points as a ruled line along the bottom of
  * the first screen. The header hides its wordmark at the top of this page
- * (see Header), so the name still appears once. From xl up a simulated
- * dispatch board sits to the right as the visual: the kind of system the
- * work is about, in place of the decorative particle star it replaced.
+ * (see Header), so the name still appears once. From xl up a small system
+ * map sits to the right as the visual: the parts most products are built
+ * from, with everyday flows lighting up and the tools for each part on
+ * hover. It is general on purpose; it replaced a dispatch board that was
+ * tied to one product.
  * Below xl there's no room beside the name, so the hero is type only.
  */
 export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
@@ -283,7 +285,7 @@ export function HomeHero({ site, cta, stats = [], resumeUrl }: HomeHeroProps) {
                 prefersReducedMotion ? undefined : { opacity: contentOpacity }
               }
             >
-              <DispatchBoard className="w-[24rem]" />
+              <SystemMap className="w-[24rem]" />
             </m.div>
           </HeroFade>
         </div>

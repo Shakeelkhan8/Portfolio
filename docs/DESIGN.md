@@ -78,17 +78,22 @@ Motion explains structure or confirms an action; it is never decoration.
 
 ### The hero visual (Dec 2026)
 
-The particle star was replaced by a small simulated **dispatch board**
-(`src/components/home/dispatch-board.tsx`). A starfield said nothing about
-the work, and research on engineer portfolios found decorative motion reads
-as template work for backend roles. The board shows one real idea from the
-work instead: the next shipment is checked against each driver's
-eligibility rules, rejected drivers say why, and the job lands on the
-least-loaded eligible one.
+The hero visual is a small **system map**
+(`src/components/home/system-map.tsx`): the parts most products are built
+from (web, mobile, API, queue, data, AI, integrations) and the lines
+between them. Everyday flows light up in turn, such as a page request, a
+webhook or a queued job, and hovering or tapping a part shows the tools I
+build it with.
 
-- It is labelled "Simulated"; only the caption's two facts are real.
-- Motion is colour and opacity, one allocation every few seconds, paused
-  off screen and in hidden tabs, and off with reduced motion.
-- Amber marks only the job being placed and where it lands.
+It replaced a particle star (decoration that said nothing about the work)
+and then a simulated dispatch board, which was tied to one product. The
+map is general on purpose.
+
+- It is labelled "Illustrative". The tools are real: each one is in the
+  Tech stack, and `tests/unit/system-map.test.ts` fails if one isn't.
+- Motion is a dashed signal along one flow every few seconds. It pauses
+  off screen, in hidden tabs and while a part is selected, and is off with
+  reduced motion (the map then rests on the first flow).
+- Amber marks only the current flow and the selected part.
 - Shown from `xl` up, beside the name. Below that there is no room for it
   without crowding the copy, so the hero is type only.
