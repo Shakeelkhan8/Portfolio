@@ -2,7 +2,7 @@
  * Shared timeline for the home hero (seconds from mount).
  *
  * Copy, actions and the header land in the first second so the page is
- * readable (and its LCP element painted) straight away; the dispatch board
+ * readable (and its LCP element painted) straight away; the system map
  * fades in just after the actions.
  */
 export const HERO = {
