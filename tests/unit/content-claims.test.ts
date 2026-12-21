@@ -20,7 +20,10 @@ const unsupportedClaims: Array<[string, RegExp]> = [
   // The user chose "5+ years" for the hero on 2026-11-23, counting the
   // Jan 2021 internship (full-time since Oct 2022). Any other count is
   // still flagged.
-  ["a year count other than the hero's '5+ years'", /(?<!\d)(?!5\+)\d+\+\s*years/i],
+  [
+    "a year count other than the hero's '5+ years'",
+    /(?<!\d)(?!5\+)\d+\+\s*years/i,
+  ],
   [
     "the ISP system in current daily use",
     /used daily|daily use|use (it )?every day/i,
@@ -105,13 +108,20 @@ describe("public content claims", () => {
     });
   });
 
-  // "Full Stack Developer & Software Engineer" is the chosen professional
-  // title (user's decision, 2026-11-19). Job titles in the timeline match the
+  // "Software Engineer | Full-Stack Developer" is the chosen professional
+  // title, the same as the master CV (user's decision, 2026-12-21). Job titles in the timeline match the
   // master CV and LinkedIn: "Senior Backend Engineer" at Elityx (the official
   // title is Full Stack Developer; the user accepted that risk, and on
   // 2026-12-16 changed it from "Senior Full Stack Developer" on the CV, the
   // site and LinkedIn together) and "Backend Engineer" at Hum. No other title
   // may be inflated.
+  it("uses the CV headline as the site title, the terminal and SEO", () => {
+    expect(siteConfig.title).toBe("Software Engineer | Full-Stack Developer");
+    expect(DEFAULT_SEO_TITLE).toBe(
+      "Shakeel Khan | Software Engineer | Full-Stack Developer",
+    );
+  });
+
   it("keeps job titles the same as the CV and LinkedIn", () => {
     const experience = getSeedPayload().experience;
     const roleOf = (id: string) =>

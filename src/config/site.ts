@@ -1,7 +1,8 @@
 export const siteConfig = {
   name: "Shakeel Khan",
   legalName: "Muhammad Shakeel",
-  title: "Full Stack Developer & Software Engineer",
+  /** Same headline as the master CV (decision 2026-12-21). */
+  title: "Software Engineer | Full-Stack Developer",
   description:
     "Full stack developer and software engineer building SaaS platforms, web applications, APIs and integrations, and the AI features inside them, with PHP, Laravel, TypeScript, Node.js and React.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
