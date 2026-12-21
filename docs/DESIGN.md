@@ -80,20 +80,27 @@ Motion explains structure or confirms an action; it is never decoration.
 
 The hero visual is a small **system map**
 (`src/components/home/system-map.tsx`): the parts most products are built
-from (web, mobile, API, queue, data, AI, integrations) and the lines
-between them. Everyday flows light up in turn, such as a page request, a
-webhook or a queued job, and hovering or tapping a part shows the tools I
-build it with.
+from, grouped in three zones (clients; backend; data and services), each
+card naming the tools I build it with. Everyday flows run in turn (a page
+request, a webhook, an upload, a job that fails once and retries, an AI
+answer, a nightly report). A signal crosses each flow's path, every part
+lights as it arrives, and a trace underneath draws the steps the way a
+tracing tool would, with the practice each step stands for (idempotent
+webhooks, RBAC, spend limits). Hovering, focusing or tapping a part pauses
+the flows and lists its tools.
 
 It replaced a particle star (decoration that said nothing about the work)
 and then a simulated dispatch board, which was tied to one product. The
 map is general on purpose.
 
-- It is labelled "Illustrative". The tools are real: each one is in the
-  Tech stack, and `tests/unit/system-map.test.ts` fails if one isn't.
-- Motion is a dashed signal along one flow every few seconds. It pauses
-  off screen, in hidden tabs and while a part is selected, and is off with
-  reduced motion (the map then rests on the first flow).
-- Amber marks only the current flow and the selected part.
+- It is labelled "Illustrative" and shows no timings: the trace bars are
+  proportions, not measurements. The tools, card stacks and practices are
+  real: `tests/unit/system-map.test.ts` fails if one isn't in the Tech
+  stack, and if a failed step has no recovery after it.
+- Motion follows one flow every five seconds. It pauses off screen, in
+  hidden tabs and while a part is selected, and is off with reduced motion
+  (the map then rests on the first flow, fully drawn).
+- Amber marks only the current flow, the practice steps and the selected
+  part; red only a failed attempt.
 - Shown from `xl` up, beside the name. Below that there is no room for it
   without crowding the copy, so the hero is type only.
