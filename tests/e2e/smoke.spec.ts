@@ -124,6 +124,16 @@ test.describe("Portfolio smoke tests", () => {
     await expect(page.locator('a[href="/"]', { hasText: "Go Home" })).toBeVisible();
   });
 
+  test("footer social icons have a 36px tap target", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    for (const name of ["GitHub", "LinkedIn"]) {
+      const box = await footer.getByRole("link", { name }).boundingBox();
+      expect(box?.width).toBe(36);
+      expect(box?.height).toBe(36);
+    }
+  });
+
   test("admin login page is reachable", async ({ page }) => {
     await page.goto("/admin/login");
     await expect(

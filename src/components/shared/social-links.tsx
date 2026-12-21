@@ -38,7 +38,9 @@ export function SocialLinks({
             external
             showExternalIcon={false}
             aria-label={item.title}
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            // Padding grows the tap target to 36px; the matching negative
+            // margin keeps the icons where they were.
+            className="-m-2 rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
           >
             {IconComponent ? (
               <IconComponent className={sizeClass} />
