@@ -24,8 +24,16 @@ type OgCardProps = {
   footer: string;
 };
 
-function clamp(text: string, max: number): string {
-  return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
+/**
+ * Shortens text to `max` characters, ending on a whole word. Cutting mid-word
+ * left the home preview reading "payment systems and A…".
+ */
+export function clamp(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  const words = lastSpace > max / 2 ? cut.slice(0, lastSpace) : cut;
+  return `${words.replace(/[\s,;:.-]+$/, "")}…`;
 }
 
 export function OgCard({ eyebrow, title, description, metric, footer }: OgCardProps) {
