@@ -16,12 +16,19 @@ type Entry =
   | { id: number; kind: "welcome" }
   | { id: number; kind: "output"; command: string | null; lines: Line[] };
 
-function Prompt({ user }: { user: string }) {
+/**
+ * The shell prompt. `compact` (the input line) drops "user@portfolio:" on
+ * phones: at the 16px the input needs there, the full prompt left too
+ * little room to type.
+ */
+function Prompt({ user, compact = false }: { user: string; compact?: boolean }) {
   return (
     <span aria-hidden="true" className="shrink-0 select-none">
-      <span className="text-emerald-400">{user}</span>
-      <span className="text-foreground/60">@portfolio</span>
-      <span className="text-foreground/60">:</span>
+      <span className={cn(compact && "hidden sm:inline")}>
+        <span className="text-emerald-400">{user}</span>
+        <span className="text-foreground/60">@portfolio</span>
+        <span className="text-foreground/60">:</span>
+      </span>
       <span className="text-sky-400">~</span>
       {/* A non-breaking space: a trailing space collapses in the flex row. */}
       <span className="text-foreground/60">${" "}</span>
@@ -185,8 +192,9 @@ function Welcome({
  * the history (↑ ↓), completes with Tab, and offers key-style buttons for
  * the common commands. Tab only completes when there is something typed and
  * something to complete; otherwise it moves focus as usual, so keyboard
- * users are never trapped. The input is focused on load only with a mouse
- * or trackpad, so a phone keyboard doesn't open by itself.
+ * users are never trapped. The input is focused on load, and after a quick
+ * command, only with a mouse or trackpad, so a phone keyboard never opens by
+ * itself over the output.
  */
 export function Terminal({ data }: { data: TerminalData }) {
   const router = useRouter();
@@ -205,10 +213,19 @@ export function Terminal({ data }: { data: TerminalData }) {
   }, [entries]);
 
   useEffect(() => {
+    focusInputWithFinePointer();
+  }, []);
+
+  /**
+   * Focus the prompt only with a mouse or trackpad. On a phone, focusing it
+   * opens the keyboard over the output, so a tapped command's answer was
+   * hidden as soon as it printed.
+   */
+  function focusInputWithFinePointer() {
     if (window.matchMedia("(pointer: fine)").matches) {
       inputRef.current?.focus({ preventScroll: true });
     }
-  }, []);
+  }
 
   function push(command: string | null, lines: Line[]) {
     setEntries((current) => [...current, { id: nextId.current++, kind: "output", command, lines }]);
@@ -237,7 +254,7 @@ export function Terminal({ data }: { data: TerminalData }) {
 
   function runAndFocus(command: string) {
     run(command);
-    inputRef.current?.focus({ preventScroll: true });
+    focusInputWithFinePointer();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -293,8 +310,9 @@ export function Terminal({ data }: { data: TerminalData }) {
         className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 font-mono text-[13px] leading-relaxed sm:px-6 sm:text-sm"
         onClick={(event) => {
           // Clicking empty space focuses the prompt; don't steal link clicks.
+          // Not on a phone, where a tap to read would open the keyboard.
           if ((event.target as HTMLElement).closest("a, button")) return;
-          if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
+          if (!window.getSelection()?.toString()) focusInputWithFinePointer();
         }}
       >
         {entries.map((entry) =>
@@ -335,7 +353,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           ))}
         </div>
         <form
-          className="mx-3 mb-3 flex items-center gap-1 rounded-lg px-2 py-2.5 font-mono text-[13px] ring-1 ring-transparent ring-inset transition-[background-color,box-shadow] focus-within:bg-foreground/[0.04] focus-within:ring-signal/35 sm:mx-4 sm:text-sm"
+          className="mx-3 mb-3 flex items-center gap-1 rounded-lg px-2 py-2.5 font-mono text-base ring-1 ring-transparent ring-inset transition-[background-color,box-shadow] focus-within:bg-foreground/[0.04] focus-within:ring-signal/35 sm:mx-4 sm:text-sm"
           onSubmit={(event) => {
             event.preventDefault();
             run(value);
@@ -344,7 +362,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           <label htmlFor="terminal-input" className="sr-only">
             Terminal command
           </label>
-          <Prompt user={user} />
+          <Prompt user={user} compact />
           <input
             ref={inputRef}
             id="terminal-input"
@@ -360,6 +378,8 @@ export function Terminal({ data }: { data: TerminalData }) {
             spellCheck={false}
             enterKeyHint="go"
             placeholder="type a command"
+            // 16px on phones (text-base on the form): iOS Safari zooms the
+            // page into any focused field set smaller than that.
             // The global :focus-visible outline is unlayered and beat a plain
             // utility; the form's focus ring shows focus instead.
             className="min-w-0 flex-1 bg-transparent text-foreground caret-signal outline-none! placeholder:text-foreground/30"

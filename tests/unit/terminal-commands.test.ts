@@ -42,7 +42,7 @@ const data: TerminalData = {
     { category: "Payments and integrations", skills: ["Stripe"] },
   ],
   experience: [
-    { role: "Full Stack Developer", company: "Elityx", period: "Nov 2025 – Present" },
+    { role: "Full Stack Developer", company: "Elityx", period: "Nov 2025 – Present", current: true },
   ],
 };
 
@@ -77,11 +77,23 @@ describe("terminal commands", () => {
     for (const command of COMMANDS) expect(out).toContain(command.usage);
   });
 
-  it("whoami says who and whether available, never where", () => {
+  it("whoami says who, the current role and whether available, never where", () => {
     // Location is a private site field (src/lib/public-site.ts).
     expect(printed(runCommand("whoami", data))).toBe(
-      "Shakeel Khan: Full Stack Developer & Software Engineer\nOpen to full-time and remote roles.",
+      [
+        "Shakeel Khan: Full Stack Developer & Software Engineer",
+        "Now: Full Stack Developer at Elityx (Nov 2025 – Present)",
+        "Open to full-time and remote roles.",
+      ].join("\n"),
     );
+  });
+
+  it("whoami leaves out the current role when no role is ongoing", () => {
+    const past = {
+      ...data,
+      experience: [{ role: "Web Developer", company: "Acme", period: "Oct 2022 – Aug 2023", current: false }],
+    };
+    expect(printed(runCommand("whoami", past))).not.toContain("Now:");
   });
 
   it("projects lists slugs with title and status", () => {

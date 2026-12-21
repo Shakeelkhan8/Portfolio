@@ -27,7 +27,8 @@ export type TerminalData = {
   resumePdf: string | null;
   projects: TerminalProject[];
   skills: Array<{ category: string; skills: string[] }>;
-  experience: Array<{ role: string; company: string; period: string }>;
+  /** `current` marks an ongoing role (no end date). */
+  experience: Array<{ role: string; company: string; period: string; current: boolean }>;
 };
 
 export type Line =
@@ -45,7 +46,7 @@ export type CommandResult =
 
 export const COMMANDS = [
   { name: "help", usage: "help", description: "List the commands" },
-  { name: "whoami", usage: "whoami", description: "Who I am and whether I'm available" },
+  { name: "whoami", usage: "whoami", description: "Who I am, what I do now, and whether I'm available" },
   { name: "about", usage: "about", description: "A short introduction" },
   { name: "ls", usage: "ls", description: "What you can look at" },
   { name: "projects", usage: "projects", description: "Everything I've built" },
@@ -101,6 +102,11 @@ function findProject(data: TerminalData, query: string) {
   );
 }
 
+/** The ongoing role, if any: the first entry with no end date. */
+function currentRole(data: TerminalData) {
+  return data.experience.find((entry) => entry.current);
+}
+
 function findSkillGroup(data: TerminalData, query: string) {
   const q = query.toLowerCase();
   return data.skills.find((group) => group.category.toLowerCase().startsWith(q));
@@ -119,11 +125,16 @@ export function runCommand(input: string, data: TerminalData): CommandResult {
         text("Tab completes, ↑ and ↓ go through what you've typed.", "muted"),
       );
 
-    case "whoami":
+    case "whoami": {
+      const current = currentRole(data);
       return print(
         text(`${data.name}: ${data.title}`, "accent"),
+        ...(current
+          ? [text(`Now: ${current.role} at ${current.company} (${current.period})`)]
+          : []),
         ...(data.availability ? [text(data.availability)] : []),
       );
+    }
 
     case "about":
       return print(
