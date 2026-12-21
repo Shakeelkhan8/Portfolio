@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routes } from "@/config/navigation";
+import { profilePhoto } from "@/config/profile-photo";
 import {
   getArticleSitemapEntries,
   getProjectSitemapEntries,
@@ -59,8 +60,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]),
   ];
 
+  // The pages that show the owner's photo list it, so image search can find it.
+  const photoPaths = new Set<string>([routes.home, routes.about]);
+  const photoUrl = `${baseUrl}${profilePhoto.src}`;
+
   return allPaths.map((path) => ({
     url: `${baseUrl}${path}`,
+    ...(photoPaths.has(path) ? { images: [photoUrl] } : {}),
     lastModified: lastModifiedByPath.get(path) ?? buildDate,
     changeFrequency: path === routes.home ? "weekly" : "monthly",
     priority:

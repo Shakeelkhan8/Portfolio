@@ -40,6 +40,15 @@ describe("root schema graph", () => {
     ]);
   });
 
+  // The same photo as GitHub and LinkedIn, so search engines link one face.
+  it("uses the owner's photo as the Person image", () => {
+    const person = getRootSchemaGraph(site)["@graph"].find(
+      (node) => node["@type"] === "Person",
+    );
+
+    expect(person?.image).toBe(`${site.url}/images/shakeel-khan.jpg`);
+  });
+
   it("leaves @context only on the document, not on each node", () => {
     const schema = getRootSchemaGraph(site);
 

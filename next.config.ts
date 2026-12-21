@@ -21,6 +21,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The default link preview reads the owner's photo from public/ at runtime.
+  outputFileTracingIncludes: {
+    "/opengraph-image/*": ["./public/images/shakeel-khan.jpg"],
+  },
   reactStrictMode: true,
   experimental: {
     serverActions: {

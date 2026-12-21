@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { profilePhoto } from "@/config/profile-photo";
 import { getCtaSection, getSiteConfig } from "@/lib/content";
 import { DEFAULT_OG_IMAGE_ID } from "@/lib/og/default-image";
 import { OG_SIZE, OgCard } from "@/lib/og/og-card";
@@ -20,24 +23,41 @@ export async function generateImageMetadata() {
 }
 
 /**
- * Default link preview. Mirrors the home hero: it leads with the work (the
- * CMS hero headline) and puts the name in the footer.
+ * The owner's photo as a data: URL; Satori can't fetch site-relative paths.
+ * next.config traces the file into this route. If it is missing anyway, the
+ * card renders without the photo rather than failing.
+ */
+async function readProfilePhoto(): Promise<string | null> {
+  try {
+    const file = await readFile(join(process.cwd(), "public", profilePhoto.src));
+    return `data:image/jpeg;base64,${file.toString("base64")}`;
+  } catch (error) {
+    console.error("[og] profile photo unreadable", error);
+    return null;
+  }
+}
+
+/**
+ * Default link preview: the owner's photo, name and role, so a shared link
+ * shows who the site belongs to. The hero intro follows the role.
  */
 export default async function OpenGraphImage() {
-  const [site, hero] = await Promise.all([
+  const [site, hero, photo] = await Promise.all([
     getSiteConfig(),
     getCtaSection("home_hero"),
+    readProfilePhoto(),
   ]);
-  const heroTitle = hero?.title?.trim();
-  const title = heroTitle && heroTitle !== site.name ? heroTitle : site.title;
+  const intro = hero?.description?.trim() || site.description;
 
   return new ImageResponse(
     (
       <OgCard
-        eyebrow={["Full stack engineering", ...site.expertise.slice(0, 2)].join(" · ")}
-        title={title}
-        description={hero?.description?.trim() || site.description}
-        footer={`${site.name} · ${site.title}`}
+        // One area only: the photo leaves room for one line.
+        eyebrow={["Full stack engineering", ...site.expertise.slice(0, 1)].join(" · ")}
+        title={site.name}
+        description={`${site.title}. ${intro}`}
+        footer={new URL(site.url).host}
+        photo={photo}
       />
     ),
     { ...OG_SIZE },
