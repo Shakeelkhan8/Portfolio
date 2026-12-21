@@ -149,10 +149,14 @@ test.describe("Phase 9 CMS surfaces", () => {
 
   test("home has its seven sections in order", async ({ page }) => {
     await page.goto("/");
+    // The sections stream in behind (site)/loading.tsx; wait for the last.
+    await expect(page.locator("main #contact")).toBeAttached();
     const ids = await page
       .locator("main [id]")
       .evaluateAll((nodes) => nodes.map((node) => node.id));
-    const order = ["about", "experience", "tech-stack", "work", "contact"];
+    // Work comes straight after the hero: it is the strongest proof, and a
+    // reader scanning for 30 seconds should reach it first (Dec 2026).
+    const order = ["work", "about", "experience", "tech-stack", "contact"];
     const found = order.map((id) => ids.indexOf(id));
     expect(found.every((index) => index >= 0)).toBe(true);
     expect([...found].sort((a, b) => a - b)).toEqual(found);
