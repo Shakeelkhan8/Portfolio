@@ -59,6 +59,8 @@ test.describe("Terminal", () => {
     await page.getByRole("group", { name: "Quick commands" }).getByRole("button", { name: "contact" }).click();
     await expect(log.locator('a[href^="mailto:"]')).toHaveCount(1);
     await expect(log.getByRole("link", { name: /contact form/ })).toHaveAttribute("href", "/#contact");
+    // With a mouse the prompt takes focus back, ready for the next command.
+    await expect(page.getByLabel("Terminal command")).toBeFocused();
   });
 
   test("the side tab opens the terminal and is hidden on it", async ({ page }) => {
@@ -69,5 +71,27 @@ test.describe("Terminal", () => {
     await tab.click();
     await expect(page).toHaveURL(/\/terminal$/);
     await expect(tab).toHaveCount(0);
+  });
+
+  test.describe("on a phone", () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+    test("tapping whoami shows the answer without zooming or opening the keyboard", async ({
+      page,
+    }) => {
+      await page.goto("/terminal");
+      await page.waitForLoadState("networkidle");
+      const input = page.getByLabel("Terminal command");
+      const log = page.getByRole("log", { name: "Terminal output" });
+
+      // iOS Safari zooms the page into any focused field under 16px.
+      const fontSize = await input.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(fontSize).toBeGreaterThanOrEqual(16);
+
+      await page.getByRole("group", { name: "Quick commands" }).getByRole("button", { name: "whoami" }).tap();
+      await expect(log.getByText(/^Now: /)).toBeVisible();
+      // Focusing the input on a phone would open the keyboard over the answer.
+      await expect(input).not.toBeFocused();
+    });
   });
 });

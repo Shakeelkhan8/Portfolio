@@ -60,6 +60,7 @@ export default async function TerminalPage() {
       role: entry.role,
       company: entry.company,
       period: formatDateRange(entry.startDate, entry.endDate),
+      current: !entry.endDate,
     })),
   };
 
