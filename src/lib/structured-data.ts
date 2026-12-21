@@ -34,8 +34,8 @@ export function getPersonSchema(site: SiteConfig) {
     description: site.description,
     email: site.email,
     url: site.url,
-    // The same photo as the GitHub and LinkedIn avatars, so the profiles and
-    // the site resolve to one face.
+    // The same photo as the LinkedIn profile, so the profile and the site
+    // resolve to one face.
     image: `${site.url}${profilePhoto.src}`,
     // Professional profiles, so search engines connect them to this person.
     // Freelance marketplaces are left out: the portfolio no longer sells packaged services

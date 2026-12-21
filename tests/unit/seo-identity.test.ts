@@ -32,6 +32,13 @@ describe("profile photo", () => {
     });
   });
 
+  // The link preview reads the photo at runtime; without the trace entry the
+  // card silently drops it on Vercel.
+  it("is traced into the link-preview route", () => {
+    const config = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
+    expect(config).toContain(`"./public${profilePhoto.src}"`);
+  });
+
   it("names the person in its alt text", () => {
     expect(profilePhoto.alt).toBe(
       "Shakeel Khan, full stack developer and software engineer",
