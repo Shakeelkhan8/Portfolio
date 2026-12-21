@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { AppLink } from "@/components/shared/app-link";
 import { SoundToggle } from "@/components/shared/sound-toggle";
 import { NavBar } from "@/components/navigation/nav-bar";
 import { HomeSectionNav } from "@/components/navigation/home-section-nav";
+import { useSitePath } from "@/components/navigation/use-site-path";
 import { Container } from "@/components/layout/container";
 import { routes } from "@/config/navigation";
 import type { NavigationData, PublicSiteConfig } from "@/types/cms";
@@ -21,7 +21,7 @@ export function Header({ site, navigation, className }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   // The home hero sets the name as its headline, so the wordmark waits until
   // the page scrolls: the name shows once in the first screen, not twice.
-  const onHome = usePathname() === routes.home;
+  const onHome = useSitePath() === routes.home;
   const hideWordmark = onHome && !scrolled;
 
   useEffect(() => {
