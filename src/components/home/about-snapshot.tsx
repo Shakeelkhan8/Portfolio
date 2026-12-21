@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { Portrait } from "@/components/shared/portrait";
 import { homeAbout } from "@/content/home-about";
 import type { Education } from "@/types";
 
@@ -8,8 +9,8 @@ function yearOf(date: string): string {
 }
 
 /**
- * Home About: a two-line headline on the left; the story, three highlights
- * and education on the right. Copy lives in src/content/home-about.ts;
+ * Home About: a two-line headline and the owner's photo on the left; the
+ * story, three highlights and education on the right. Copy lives in src/content/home-about.ts;
  * education comes from the CMS (Admin → Education).
  */
 export function AboutSnapshot({ education }: { education: Education | null }) {
@@ -23,6 +24,7 @@ export function AboutSnapshot({ education }: { education: Education | null }) {
           {headline[0]}
           <span className="block font-light text-foreground/55">{headline[1]}</span>
         </h2>
+        <Portrait className="mt-8" />
       </Reveal>
 
       <div>

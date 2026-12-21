@@ -1,4 +1,5 @@
 import { routes } from "@/config/navigation";
+import { profilePhoto } from "@/config/profile-photo";
 import type { SiteConfig } from "@/types/cms";
 import type { ProjectLink } from "@/types";
 
@@ -33,6 +34,9 @@ export function getPersonSchema(site: SiteConfig) {
     description: site.description,
     email: site.email,
     url: site.url,
+    // The same photo as the GitHub and LinkedIn avatars, so the profiles and
+    // the site resolve to one face.
+    image: `${site.url}${profilePhoto.src}`,
     // Professional profiles, so search engines connect them to this person.
     // Freelance marketplaces are left out: the portfolio no longer sells packaged services
     // (2026-11-19).

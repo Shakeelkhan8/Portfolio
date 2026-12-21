@@ -6,6 +6,7 @@ import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { PageHeader } from "@/components/shared/page-header";
 import { AvailabilityBadge } from "@/components/shared/availability-badge";
+import { Portrait } from "@/components/shared/portrait";
 import { Reveal } from "@/components/motion/reveal";
 import { Text } from "@/components/typography/text";
 import { Badge } from "@/components/ui/badge";
@@ -41,17 +42,20 @@ export default async function AboutPage() {
       </PageHeader>
 
       <Section spacing="none" className="pb-10 sm:pb-12">
-        <Container className="space-y-5">
-          {about.paragraphs.map((paragraph, index) => (
-            <Reveal key={paragraph.slice(0, 30)} delay={index * 0.05}>
-              <Text
-                leading="relaxed"
-                className="max-w-[68ch] text-lead text-pretty text-foreground/80"
-              >
-                {paragraph}
-              </Text>
-            </Reveal>
-          ))}
+        <Container className="flex flex-col gap-8 lg:flex-row-reverse lg:items-start lg:justify-between">
+          <Portrait preload className="shrink-0" />
+          <div className="space-y-5">
+            {about.paragraphs.map((paragraph, index) => (
+              <Reveal key={paragraph.slice(0, 30)} delay={index * 0.05}>
+                <Text
+                  leading="relaxed"
+                  className="max-w-[68ch] text-lead text-pretty text-foreground/80"
+                >
+                  {paragraph}
+                </Text>
+              </Reveal>
+            ))}
+          </div>
         </Container>
       </Section>
 
